@@ -18,7 +18,7 @@
     "linkInvalid": "That link couldn’t be used to sign you in. If you were confirming your email, it may already be verified — just sign in below. For a password reset, request a new link and open it in the same browser you requested it from."
   },
   "Sidebar": {
-    "title": "CRM Template for WhatsApp",
+    "title": "TechPlus CRM",
     "primaryNav": "Primary",
     "dashboard": "Dashboard",
     "inbox": "Inbox",
@@ -30,6 +30,7 @@
     "flows": "Flows",
     "aiAgents": "AI Agents",
     "settings": "Settings",
+    "about": "About Us",
     "beta": "Beta",
     "unreadConversations": "{count} unread {count, plural, =1 {conversation} other {conversations}}",
     "unreadNotifications": "{count} unread {count, plural, =1 {notification} other {notifications}}",
@@ -53,6 +54,7 @@
     "broadcasts": "Broadcasts",
     "automations": "Automations",
     "settings": "Settings",
+    "about": "About Us",
     "openMenu": "Open menu",
     "openAccountMenu": "Open account menu",
     "defaultUser": "User",
@@ -2212,7 +2214,7 @@
     },
     "aiConfig": {
       "title": "Agent setup",
-      "description": "Bring your own OpenAI, Anthropic, or OpenAI-compatible API key. wacrm calls the provider directly with your key — no per-seat AI fees, and your data stays yours. This powers AI-drafted replies in the inbox, the auto-reply bot, and the Playground.",
+      "description": "Bring your own OpenAI, Anthropic, DeepSeek, or OpenAI-compatible API key. TechPlus CRM calls the provider directly with your key — no per-seat AI fees, and your data stays yours.",
       "adminOnlyConfig": "Only admins and owners can change the AI configuration.",
       "loadFailed": "Failed to load AI configuration",
       "providerAndKey": "Provider & key",
@@ -2250,6 +2252,7 @@
       "removeSuccess": "AI configuration removed.",
       "removeFailed": "Failed to remove.",
       "providerOpenAiCompatible": "OpenAI-compatible API",
+      "providerDeepseek": "DeepSeek",
       "baseUrl": "Base URL",
       "baseUrlHint": "Base URL for the OpenAI-compatible API, for example https://api.groq.com/openai/v1. /chat/completions is added automatically unless you include that path yourself.",
       "missingBaseUrl": "Enter the Base URL for the OpenAI-compatible API."
@@ -2508,7 +2511,23 @@
     "lastMessage": " Last customer message: “{message}”"
   },
   "Metadata": {
-    "description": "Self-hostable CRM template for WhatsApp."
+    "description": "TechPlus CRM — WhatsApp customer conversations, team inbox, and sales tools."
+  },
+  "About": {
+    "title": "About TechPlus CRM",
+    "description": "A WhatsApp CRM built to help teams manage customer conversations, contacts, and sales in one place.",
+    "ownerLabel": "Owner",
+    "ownerName": "Zaki-ur-Rehman",
+    "missionTitle": "Our mission",
+    "mission": "TechPlus CRM helps businesses build stronger customer relationships with a shared WhatsApp inbox, organized contacts, sales pipelines, and practical automation.",
+    "featuresTitle": "What you can do",
+    "features": [
+      "Manage WhatsApp conversations together in a shared team inbox.",
+      "Organize contacts, follow leads through sales pipelines, and send template-based broadcasts.",
+      "Automate repetitive workflows and configure AI replies using your own provider and API key."
+    ],
+    "privacyTitle": "Your data, your setup",
+    "privacy": "TechPlus CRM is self-hostable and uses your own Supabase project. AI credentials are configured by your team and encrypted before storage."
   },
   "Currency": {
     "USD": "US Dollar",

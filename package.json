@@ -1,10 +1,13 @@
 {
-  "name": "wacrm",
+  "name": "techplus-crm",
   "version": "0.8.0",
   "private": true,
   "description": "Self-hostable CRM template for WhatsApp built on Next.js and Supabase — shared inbox, contacts, sales pipelines, broadcasts, and no-code automations.",
   "license": "MIT",
   "author": "Arnas Donauskas",
+  "contributors": [
+    "Zaki-ur-Rehman"
+  ],
   "homepage": "https://github.com/ArnasDon/wacrm",
   "repository": {
     "type": "git",

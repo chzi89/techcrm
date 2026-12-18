@@ -12,6 +12,7 @@ import {
   Bot,
   Crown,
   GitBranch,
+  Info,
   LayoutDashboard,
   LogOut,
   MessageSquare,
@@ -103,6 +104,7 @@ const navItems: NavItem[] = [
 
 const bottomNavItems = [
   { href: "/settings", labelKey: "settings", icon: Settings },
+  { href: "/about", labelKey: "about", icon: Info },
 ];
 
 interface SidebarProps {

@@ -16,6 +16,11 @@ export const AI_PROVIDER_DEFAULT_MODEL: Record<AiProvider, string> = {
   openai_compatible: 'model-id',
 }
 
+export const AI_SETTINGS_PROVIDER_DEFAULT_MODEL = {
+  ...AI_PROVIDER_DEFAULT_MODEL,
+  deepseek: 'deepseek-chat',
+} as const
+
 /**
  * Sentinel the model is instructed to emit (in auto-reply mode) when it
  * can't confidently help and a human should take over. Parsed and

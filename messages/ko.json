@@ -18,7 +18,7 @@
     "linkInvalid": "이 링크로는 로그인할 수 없습니다. 이메일 인증 중이었다면 이미 인증이 완료되었을 수 있으니 아래에서 로그인하세요. 비밀번호 재설정은 새 링크를 요청한 뒤 요청한 브라우저에서 열어 주세요."
   },
   "Sidebar": {
-    "title": "WhatsApp용 CRM 템플릿",
+    "title": "TechPlus CRM",
     "primaryNav": "기본 메뉴",
     "dashboard": "대시보드",
     "inbox": "인박스",
@@ -30,6 +30,7 @@
     "flows": "플로우",
     "aiAgents": "AI 에이전트",
     "settings": "설정",
+    "about": "소개",
     "beta": "베타",
     "unreadConversations": "읽지 않은 대화 {count}건",
     "unreadNotifications": "읽지 않은 알림 {count}건",
@@ -53,6 +54,7 @@
     "broadcasts": "브로드캐스트",
     "automations": "자동화",
     "settings": "설정",
+    "about": "소개",
     "openMenu": "메뉴 열기",
     "openAccountMenu": "계정 메뉴 열기",
     "defaultUser": "사용자",
@@ -2212,7 +2214,7 @@
     },
     "aiConfig": {
       "title": "에이전트 설정",
-      "description": "OpenAI, Anthropic 또는 OpenAI 호환 API 키를 직접 사용하세요. wacrm은 입력한 키로 제공업체를 직접 호출하므로 좌석당 AI 요금이 없으며 데이터는 그대로 유지됩니다. 받은 키는 받은편지함 AI 초안, 자동 응답 봇, Playground에 사용됩니다.",
+      "description": "OpenAI, Anthropic, DeepSeek 또는 OpenAI 호환 API 키를 직접 사용하세요. TechPlus CRM은 입력한 키로 제공업체를 직접 호출하므로 좌석당 AI 요금이 없으며 데이터는 그대로 유지됩니다.",
       "adminOnlyConfig": "관리자와 소유자만 AI 설정을 변경할 수 있습니다.",
       "loadFailed": "AI 설정을 불러오지 못했습니다",
       "providerAndKey": "공급자 & 키",
@@ -2250,6 +2252,7 @@
       "removeSuccess": "AI 설정이 제거되었습니다.",
       "removeFailed": "제거하지 못했습니다.",
       "providerOpenAiCompatible": "OpenAI 호환 API",
+      "providerDeepseek": "DeepSeek",
       "baseUrl": "기본 URL",
       "baseUrlHint": "OpenAI 호환 API의 기본 URL입니다. 예: https://api.groq.com/openai/v1. /chat/completions 경로는 직접 입력하지 않는 경우 자동으로 추가됩니다.",
       "missingBaseUrl": "OpenAI 호환 API의 기본 URL을 입력하세요."
@@ -2508,7 +2511,23 @@
     "lastMessage": " 고객의 마지막 메시지: “{message}”"
   },
   "Metadata": {
-    "description": "직접 호스팅할 수 있는 WhatsApp용 CRM 템플릿입니다."
+    "description": "TechPlus CRM — WhatsApp 고객 대화, 팀 받은 편지함, 영업 도구."
+  },
+  "About": {
+    "title": "TechPlus CRM 소개",
+    "description": "팀이 고객 대화, 연락처, 영업을 한곳에서 관리할 수 있도록 만든 WhatsApp CRM입니다.",
+    "ownerLabel": "운영자",
+    "ownerName": "Zaki-ur-Rehman",
+    "missionTitle": "목표",
+    "mission": "TechPlus CRM은 공유 WhatsApp 받은 편지함, 정리된 연락처, 영업 파이프라인, 실용적인 자동화로 기업의 고객 관계 관리를 돕습니다.",
+    "featuresTitle": "주요 기능",
+    "features": [
+      "팀 공유 받은 편지함에서 WhatsApp 대화를 함께 관리합니다.",
+      "연락처를 정리하고 영업 파이프라인에서 리드를 추적하며 템플릿 메시지를 발송합니다.",
+      "반복 작업을 자동화하고 원하는 AI 제공업체와 API 키로 답장을 설정합니다."
+    ],
+    "privacyTitle": "데이터와 설정을 직접 관리",
+    "privacy": "TechPlus CRM은 직접 호스팅할 수 있으며 자체 Supabase 프로젝트를 사용합니다. AI 자격 증명은 팀에서 설정하며 저장 전에 암호화됩니다."
   },
   "Currency": {
     "USD": "미국 달러",

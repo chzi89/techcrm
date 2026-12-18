@@ -26,8 +26,13 @@ import {
 } from '@/components/ui/select';
 import { SettingsPanelHead } from './settings-panel-head';
 import { AiKnowledgeCard } from './ai-knowledge';
-import { AI_PROVIDER_DEFAULT_MODEL } from '@/lib/ai/defaults';
-import type { AiProvider } from '@/lib/ai/types';
+import { AI_SETTINGS_PROVIDER_DEFAULT_MODEL } from '@/lib/ai/defaults';
+import {
+  aiSettingsProviderFromConfig,
+  isDefaultAiSettingsModel,
+  serializeAiProvider,
+  type AiSettingsProvider,
+} from '@/lib/ai/provider-settings';
 import type { AccountMember } from '@/types';
 import { fetchAccountMembers, memberLabel } from '@/lib/account/members';
 import { useTranslations } from 'next-intl';
@@ -39,14 +44,18 @@ const MASKED_KEY = '••••••••••••••••';
 // unassigned" choice gets a sentinel that maps to null in the payload.
 const HANDOFF_QUEUE = '__queue__';
 
-const PROVIDER_LABEL: Record<Exclude<AiProvider, 'openai_compatible'>, string> = {
+const PROVIDER_LABEL: Record<
+  Exclude<AiSettingsProvider, 'openai_compatible' | 'deepseek'>,
+  string
+> = {
   openai: 'OpenAI',
   anthropic: 'Anthropic (Claude)',
 };
 
-const KEY_PLACEHOLDER: Record<AiProvider, string> = {
+const KEY_PLACEHOLDER: Record<AiSettingsProvider, string> = {
   openai: 'sk-...',
   anthropic: 'sk-ant-...',
+  deepseek: 'sk-...',
   openai_compatible: 'your-api-key',
 };
 
@@ -61,8 +70,8 @@ export function AiConfig() {
   const [removing, setRemoving] = useState(false);
 
   const [configured, setConfigured] = useState(false);
-  const [provider, setProvider] = useState<AiProvider>('openai');
-  const [model, setModel] = useState(AI_PROVIDER_DEFAULT_MODEL.openai);
+  const [provider, setProvider] = useState<AiSettingsProvider>('openai');
+  const [model, setModel] = useState(AI_SETTINGS_PROVIDER_DEFAULT_MODEL.openai);
   const [baseUrl, setBaseUrl] = useState('');
   const [apiKey, setApiKey] = useState('');
   const [keyEdited, setKeyEdited] = useState(false);
@@ -96,7 +105,8 @@ export function AiConfig() {
       }
       if (data.configured) {
         setConfigured(true);
-        setProvider(data.provider);
+        const selectedProvider = aiSettingsProviderFromConfig(data.provider, data.base_url);
+        setProvider(selectedProvider);
         setModel(data.model);
         setBaseUrl(data.base_url ?? '');
         setSystemPrompt(data.system_prompt ?? '');
@@ -116,7 +126,7 @@ export function AiConfig() {
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [t]);
 
   useEffect(() => {
     if (!accountId || loadedAccountIdRef.current === accountId) return;
@@ -130,14 +140,13 @@ export function AiConfig() {
 
   // Swap the model default when the provider changes, unless the user
   // typed a custom model.
-  const handleProviderChange = (next: AiProvider) => {
+  const handleProviderChange = (next: AiSettingsProvider) => {
     setProvider(next);
-    const isDefaultModel =
-      model === AI_PROVIDER_DEFAULT_MODEL.openai ||
-      model === AI_PROVIDER_DEFAULT_MODEL.anthropic ||
-      model === AI_PROVIDER_DEFAULT_MODEL.openai_compatible ||
-      model.trim() === '';
-    if (isDefaultModel) setModel(next === 'openai_compatible' ? '' : AI_PROVIDER_DEFAULT_MODEL[next]);
+    if (isDefaultAiSettingsModel(model)) {
+      setModel(next === 'openai_compatible' ? '' : AI_SETTINGS_PROVIDER_DEFAULT_MODEL[next]);
+    }
+    if (next === 'deepseek') setBaseUrl('https://api.deepseek.com');
+    else if (provider === 'deepseek') setBaseUrl('');
   };
 
   const keyPayload = () => (keyEdited ? apiKey.trim() : undefined);
@@ -146,10 +155,11 @@ export function AiConfig() {
   const embeddingsKeyPayload = () =>
     embeddingsKeyEdited ? embeddingsKey.trim() || null : undefined;
 
+  const selectedConfig = () => serializeAiProvider(provider, baseUrl);
+
   const buildBody = () => ({
-    provider,
+    ...selectedConfig(),
     model: model.trim(),
-    base_url: provider === 'openai_compatible' ? baseUrl.trim() : null,
     api_key: keyPayload(),
     embeddings_api_key: embeddingsKeyPayload(),
     system_prompt: systemPrompt.trim() || null,
@@ -166,9 +176,8 @@ export function AiConfig() {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          provider,
+          ...selectedConfig(),
           model: model.trim(),
-          base_url: provider === 'openai_compatible' ? baseUrl.trim() : null,
           api_key: keyPayload(),
         }),
       });
@@ -287,7 +296,7 @@ export function AiConfig() {
                 <Label>{t('provider')}</Label>
                 <Select
                   value={provider}
-                  onValueChange={(v) => handleProviderChange(v as AiProvider)}
+                  onValueChange={(v) => handleProviderChange(v as AiSettingsProvider)}
                   disabled={disabled}
                 >
                   <SelectTrigger>
@@ -298,6 +307,7 @@ export function AiConfig() {
                     <SelectItem value="anthropic">
                       {PROVIDER_LABEL.anthropic}
                     </SelectItem>
+                    <SelectItem value="deepseek">{t('providerDeepseek')}</SelectItem>
                     <SelectItem value="openai_compatible">
                       {t('providerOpenAiCompatible')}
                     </SelectItem>
@@ -311,10 +321,23 @@ export function AiConfig() {
                   id="ai-model"
                   value={model}
                   onChange={(e) => setModel(e.target.value)}
-                  placeholder={AI_PROVIDER_DEFAULT_MODEL[provider]}
+                  placeholder={AI_SETTINGS_PROVIDER_DEFAULT_MODEL[provider]}
                   disabled={disabled}
                 />
               </div>
+
+              {provider === 'deepseek' && (
+                <div className="space-y-2">
+                  <Label htmlFor="ai-base-url">{t('baseUrl')}</Label>
+                  <Input
+                    id="ai-base-url"
+                    value={baseUrl}
+                    readOnly
+                    disabled={disabled}
+                    autoComplete="off"
+                  />
+                </div>
+              )}
 
               {provider === 'openai_compatible' && (
                 <div className="space-y-2">

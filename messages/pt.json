@@ -18,7 +18,7 @@
     "linkInvalid": "Não foi possível entrar com esse link. Se estava confirmando seu e-mail, ele já pode estar verificado — basta entrar abaixo. Para redefinir a senha, peça um novo link e abra-o no mesmo navegador em que o solicitou."
   },
   "Sidebar": {
-    "title": "Modelo de CRM para WhatsApp",
+    "title": "TechPlus CRM",
     "primaryNav": "Principal",
     "dashboard": "Painel",
     "inbox": "Caixa de entrada",
@@ -30,6 +30,7 @@
     "flows": "Fluxos",
     "aiAgents": "Agentes de IA",
     "settings": "Configurações",
+    "about": "Sobre nós",
     "beta": "Beta",
     "unreadConversations": "{count} {count, plural, =1 {conversa não lida} other {conversas não lidas}}",
     "unreadNotifications": "{count} {count, plural, =1 {notificação não lida} other {notificações não lidas}}",
@@ -53,6 +54,7 @@
     "broadcasts": "Disparos",
     "automations": "Automações",
     "settings": "Configurações",
+    "about": "Sobre nós",
     "openMenu": "Abrir menu",
     "openAccountMenu": "Abrir menu da conta",
     "defaultUser": "Usuário",
@@ -2212,7 +2214,7 @@
     },
     "aiConfig": {
       "title": "Configuração do agente",
-      "description": "Use sua própria chave da OpenAI, Anthropic ou de uma API compatível com OpenAI. O wacrm acessa o provedor diretamente com sua chave — sem cobrança de IA por usuário, e seus dados continuam sob seu controle. Essa configuração é usada nas respostas redigidas por IA na caixa de entrada, no bot de resposta automática e na Área de testes.",
+      "description": "Use sua própria chave da OpenAI, Anthropic, DeepSeek ou de uma API compatível com OpenAI. O TechPlus CRM acessa o provedor diretamente com sua chave — sem cobrança de IA por usuário, e seus dados continuam sob seu controle.",
       "adminOnlyConfig": "Somente administradores e proprietários podem alterar a configuração de IA.",
       "loadFailed": "Falha ao carregar a configuração de IA",
       "providerAndKey": "Provedor e chave",
@@ -2250,6 +2252,7 @@
       "removeSuccess": "Configuração de IA removida.",
       "removeFailed": "Falha ao remover.",
       "providerOpenAiCompatible": "API compatível com OpenAI",
+      "providerDeepseek": "DeepSeek",
       "baseUrl": "URL base",
       "baseUrlHint": "URL base da API compatível com OpenAI, por exemplo https://api.groq.com/openai/v1. O caminho /chat/completions é adicionado automaticamente, a menos que você informe esse caminho.",
       "missingBaseUrl": "Informe a URL base da API compatível com OpenAI."
@@ -2508,7 +2511,23 @@
     "lastMessage": " Última mensagem do cliente: “{message}”"
   },
   "Metadata": {
-    "description": "Modelo de CRM para WhatsApp que você pode hospedar por conta própria."
+    "description": "TechPlus CRM — conversas do WhatsApp, caixa de entrada da equipe e ferramentas de vendas."
+  },
+  "About": {
+    "title": "Sobre o TechPlus CRM",
+    "description": "Um CRM para WhatsApp que ajuda equipes a gerenciar conversas, contatos e vendas em um só lugar.",
+    "ownerLabel": "Responsável",
+    "ownerName": "Zaki-ur-Rehman",
+    "missionTitle": "Nossa missão",
+    "mission": "O TechPlus CRM ajuda empresas a fortalecer o relacionamento com clientes por meio de uma caixa de entrada compartilhada do WhatsApp, contatos organizados, funis de vendas e automações práticas.",
+    "featuresTitle": "O que você pode fazer",
+    "features": [
+      "Gerenciar conversas do WhatsApp em equipe em uma caixa de entrada compartilhada.",
+      "Organizar contatos, acompanhar oportunidades em funis de vendas e enviar campanhas com modelos.",
+      "Automatizar tarefas repetitivas e configurar respostas de IA com seu provedor e sua chave de API."
+    ],
+    "privacyTitle": "Seus dados, sua configuração",
+    "privacy": "O TechPlus CRM pode ser hospedado por você e usa seu próprio projeto Supabase. As credenciais de IA são configuradas pela sua equipe e criptografadas antes do armazenamento."
   },
   "Currency": {
     "USD": "Dólar americano",
