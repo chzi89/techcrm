@@ -67,7 +67,7 @@ const APP_LOCALE = ["en", "pt", "es", "ko"].includes(process.env.NEXT_PUBLIC_APP
   ? (process.env.NEXT_PUBLIC_APP_LOCALE as string)
   : "en";
 
-export const nextConfig: NextConfig = {
+const nextConfig: NextConfig = {
   turbopack: {
     resolveAlias: {
       "@app-messages": `./messages/${APP_LOCALE}.json`,
@@ -161,5 +161,7 @@ export const nextConfig: NextConfig = {
     ];
   },
 };
+
+export { nextConfig };
 
 export default withNextIntl(nextConfig);
